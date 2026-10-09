@@ -99,6 +99,24 @@ hgrep()
         sort -u
 }
 
+# Speichert den vorherigen Befehl mit Speicherzeitpunkt als Markdown-Eintrag.
+hsave() {
+    local command_text
+    local target="$HOME/Dokumente/bashhistory.md"
+
+    command_text=$(builtin fc -ln -1 2>/dev/null)
+    command_text=${command_text#$'\t '}
+    if [[ -z "$command_text" ]]; then
+        printf 'Kein vorheriger Befehl im Bash-Verlauf vorhanden.\n' >&2
+        return 1
+    fi
+
+    mkdir -p -- "$HOME/Dokumente" || return
+    printf '\n## %(%Y-%m-%d %H:%M:%S %z)T\n\n    %s\n' \
+        -1 "${command_text//$'\n'/$'\n    '}" >> "$target" || return
+    printf 'Gespeichert in %s\n' "$target"
+}
+
 # Startet eine RDP-Verbindung und liest das Passwort aus ~/.pass_BENUTZER.
 rdp() {
   local password_file="$HOME/.pass_$1"
@@ -117,17 +135,21 @@ rdp() {
     "/p:$(< "$password_file")"
 }
 
+alias xTPV158ED7="rdp hwolf /v:192.168.10.10 /u:hwolf /d:ul-dom"
 alias x201="rdp hwolf /v:192.168.10.201 /u:hwolf /d:ul-dom"
 alias x104="rdp hwolf /v:192.168.2.104 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias x109="rdp hwolf /v:192.168.2.109 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias x110="rdp hwolf /v:192.168.2.110 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xmarianne="rdp hwolf /v:192.168.2.163 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xkg="rdp kg /v:192.168.2.27 /u:kgroezinger /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
-alias xbp="rdp hwolf /v:192.168.2.41 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
+alias xbp="rdp hwolf /v:192.168.2.89 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
+alias xpraktikant="rdp hwolf /v:192.168.2.85 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias x2177="rdp hwolf /v:192.168.2.177 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias x2150="rdp hwolf /v:192.168.2.150 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xudo="rdp uweissflog /v:192.168.10.16 /u:uweissflog /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xtim="rdp timbuesch /v:192.168.10.12 /u:timbüsch /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
+alias xtanja="rdp tanja /v:192.168.2.11 /u:timbüsch /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
+alias xtg="rdp hwolf /v:192.168.2.160 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xcadlaptop1="rdp hwolf /v:192.168.2.48 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xcadlaptop2="rdp hwolf /v:192.168.2.174 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xazubi="rdp ulmer /v:192.168.10.23 /u:azubi /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
@@ -146,7 +168,7 @@ alias x2.87="rdp ulmer /v:192.168.2.87 /u:ulmer /cert:tofu /auth-pkg-list:none,n
 alias x2.12="rdp ulmer /v:192.168.2.12 /u:ulmer /cert:tofu /auth-pkg-list:none,ntlm"
 alias xveeam="rdp ulmer /v:192.168.2.87 /u:ulmer /cert:tofu /auth-pkg-list:none,ntlm"
 alias xhome="rdp gnomerdp /v:192.168.2.97 /u:harry /cert:tofu /auth-pkg-list:none,ntlm"
-alias xguul="rdp gulmer /v:192.168.2.53 /u:gulmer /d:ul-dom"
+alias xguul="rdp hwolf /v:192.168.2.53 /u:hwolf /d:ul-dom"
 alias xam="rdp hwolf /v:192.168.2.90 /u:hwolf /d:ul-dom"
 alias xlotta25="rdp treichert /v:192.168.2.27 /u:treichert /d:ul-dom"
 alias xjherrmann="rdp jherrmann /v:TSP39800.ul-dom.ulmer-automation.de /u:treichert /d:ul-dom"
@@ -349,3 +371,16 @@ ocrpdf() {
 PROMPT_COMMAND=set_prompt
 
 eval "$(direnv hook bash)"
+
+# Generate a QR code and display it at its original pixel size.
+qrcode() (
+    if (( $# != 1 )) || [[ -z $1 ]]; then
+        printf 'Aufruf: qrcodd "dein String"\n' >&2
+        return 2
+    fi
+    local qr_file
+    qr_file=$(mktemp --suffix=.png) || return
+    trap 'rm -f -- "$qr_file"' EXIT
+    printf '%s' "$1" | command qrencode -s 8 -m 4 -o "$qr_file" || return
+    command feh --zoom 100 --title 'QR-Code' -- "$qr_file"
+)
