@@ -29,11 +29,95 @@ alias feh="feh -ZF"
 alias fzfqv="fzf --preview 'bat --style=numbers --color=always {}' | xargs -n 1 nvim"
 alias lspass='find "$HOME" -maxdepth 1 -type f -name ".pass_*" -printf "%f\n"'
 alias lsdot='find "$HOME" -maxdepth 1 -type f -name ".*" -printf "%f\n"'
+alias lsdotl='find "$HOME" -maxdepth 1 -type f -name ".*" -printf "%f\0" | env -C "$HOME" xargs -0r ls -l --color=auto'
+alias lslink='find "$HOME" -maxdepth 1 -type l -name ".*" -printf "%f\n"'
+alias lslinkl='find "$HOME" -maxdepth 1 -type l -name ".*" -printf "%f\0" | env -C "$HOME" xargs -0r ls -ld --color=auto'
 alias xc22='vncviewer 192.168.2.157'
 alias xc650='vncviewer 192.168.2.188'
 alias xspinner='vncviewer 192.168.2.192'
 alias fpdeploy='cd /home/harry/Dokumente/rs && make deploy'
 alias phono="pactl load-module module-loopback source=alsa_input.pci-0000_00_1f.3.analog-stereo"
+
+# Öffnet die zuletzt geänderte Datei (einschließlich Unterordnern).
+# Verwendung: letzte [-l [ANZAHL]] [ORDNER ...]
+letzte() {
+  local eintrag datei ordner
+  local auflisten=0 anzahl=10 gefunden=0
+
+  if [[ ${1-} == -l || ${1-} == --list ]]; then
+    auflisten=1
+    shift
+    if [[ ${1-} =~ ^[0-9]+$ ]]; then
+      anzahl=$1
+      shift
+      if [[ ! $anzahl =~ [1-9] ]]; then
+        printf 'Die Anzahl muss größer als 0 sein.\n' >&2
+        return 2
+      fi
+    fi
+  fi
+  [[ ${1-} == -- ]] && shift
+  local -a ordnerliste=("$@")
+
+  if (( $# == 0 )); then
+    ordnerliste=("$HOME/Downloads" "$HOME/Bilder/Bildschirmfotos")
+  fi
+
+  for ordner in "${!ordnerliste[@]}"; do
+    [[ ${ordnerliste[$ordner]} == /* ]] || ordnerliste[$ordner]="$PWD/${ordnerliste[$ordner]}"
+    if [[ ! -d ${ordnerliste[$ordner]} ]]; then
+      printf 'Ordner nicht gefunden: %s\n' "${ordnerliste[$ordner]}" >&2
+      return 1
+    fi
+  done
+
+  if (( auflisten )); then
+    while IFS= read -r -d '' eintrag; do
+      printf '%s\n' "${eintrag#*$'\t'}"
+      gefunden=1
+    done < <(
+      find "${ordnerliste[@]}" -type f -printf '%T@\t%p\0' |
+        LC_ALL=C sort -z -nr |
+        { head -z -n "$anzahl"; cat > /dev/null; }
+    )
+    if (( ! gefunden )); then
+      printf 'Keine Datei gefunden.\n' >&2
+      return 1
+    fi
+    return 0
+  fi
+
+  if ! IFS= read -r -d '' eintrag < <(
+    find "${ordnerliste[@]}" -type f -printf '%T@\t%p\0' |
+      LC_ALL=C sort -z -nr |
+      { head -z -n 1; cat > /dev/null; }
+  ); then
+    printf 'Keine Datei gefunden.\n' >&2
+    return 1
+  fi
+
+  datei=${eintrag#*$'\t'}
+  printf '%s\n' "$datei"
+  xdg-open "$datei"
+}
+
+# Weiterer Name für die bestehende Funktion.
+neueste() {
+  letzte "$@"
+}
+
+# Wählt eine der neuesten Dateien aus und öffnet sie.
+# Verwendung: last [ANZAHL] [ORDNER ...]
+neueste_auswahl() {
+  local dateien datei
+  dateien=$(neueste -l "$@") || return
+  datei=$(printf '%s\n' "$dateien" |
+    fzf --no-sort --prompt='Neueste Datei: ' \
+      --header='Enter: öffnen · Esc: abbrechen') || return
+  [[ -n $datei ]] || return
+  xdg-open "$datei"
+}
+alias last='neueste_auswahl'
 
 # Listet alle definierten Aliase und Funktionen alphabetisch sortiert auf.
 listdefs() {
@@ -138,6 +222,7 @@ alias xmr="rdp mroessler /v:192.168.10.24 /u:mroessler /d:ul-dom /cert:tofu /aut
 alias xza="rdp zalbrecht /v:192.168.2.62 /u:zalbrecht /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xtb="rdp tb /v:192.168.10.17 /u:tbangerdt /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xdominik="rdp hwolf /v:192.168.2.168 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
+alias xtbüsch="rdp tbüsch /v:192.168.2.168 /u:tbüsch /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xshopfloor="rdp ulmer /v:192.168.2.63 /u:shopfloor1 /d:ul-dom"
 alias xmessmaschine="rdp ulmer /v:192.168.2.63 /u:messmaschine /d:ul-dom"
 alias xastrit="rdp hwolf /v:192.168.10.10 /u:hwolf /d:ul-dom"
@@ -145,10 +230,10 @@ alias x154="rdp hwolf /v:192.168.2.154 /u:ulmer"
 alias x2.87="rdp ulmer /v:192.168.2.87 /u:ulmer /cert:tofu /auth-pkg-list:none,ntlm"
 alias x2.12="rdp ulmer /v:192.168.2.12 /u:ulmer /cert:tofu /auth-pkg-list:none,ntlm"
 alias xveeam="rdp ulmer /v:192.168.2.87 /u:ulmer /cert:tofu /auth-pkg-list:none,ntlm"
-alias xhome="rdp gnomerdp /v:192.168.2.97 /u:harry /cert:tofu /auth-pkg-list:none,ntlm"
+alias xhome="rdp hwolf /v:192.168.2.97 /u:hwolf /cert:tofu /auth-pkg-list:none,ntlm"
 alias xguul="rdp gulmer /v:192.168.2.53 /u:gulmer /d:ul-dom"
 alias xam="rdp hwolf /v:192.168.2.90 /u:hwolf /d:ul-dom"
-alias xlotta25="rdp treichert /v:192.168.2.27 /u:treichert /d:ul-dom"
+alias xlotta25="rdp treichert /v:192.168.2.35 /u:treichert /d:ul-dom"
 alias xjherrmann="rdp jherrmann /v:TSP39800.ul-dom.ulmer-automation.de /u:treichert /d:ul-dom"
 alias xwareneingang="rdp ulmer /v:LEV359678A.ul-dom.ulmer-automation.de /u:wareneingang /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias bsv="gvncviewer 192.168.178.70"
@@ -178,17 +263,6 @@ alias vi="nvim"
 alias sda3="sudo mount /dev/sda3 /home/harry/sda3 && cd /home/harry/sda3/home/harry"
 alias sdb1="sudo mount /dev/sdb1 /home/harry/sdb1 && cd /home/harry/sdb1/"
 alias anrufliste="fb_tools preis2938@fritz.box anrufliste"
-alias dlfticker="curl -s https://www.deutschlandfunk.de \
-| hxnormalize -x \
-| hxselect 'article.b-news-item' \
-| hxnormalize -x \
-| hxselect -c article \
-| hxunent \
-| tr '\n' ' ' \
-| sed 's/  */ /g' \
-| sed 's/>/>\n/g' \
-| sed 's/<[^>]*>//g' \
-| sed ':a;N;$!ba;s/\n\n/\n/g'"
 
 alias func="declare -f"
 alias arch-test="echo \"3xCtrl+AltGr+9\";sudo systemd-nspawn -D /var/lib/machines/test1"
@@ -197,6 +271,7 @@ alias lastpdf='xdg-open "$(fd -e pdf -d 1 . -0 | xargs -0 stat --format "%Y %n" 
 alias mkentry='python3 /home/harry/Dokumente/info/Aktuell/Tagebuch/mkentry.py'
 alias agenda='python3 /home/harry/Dokumente/info/Aktuell/Tagebuch/agenda.py'
 alias clever-tanken='python3 /home/harry/Dokumente/info/Programmieren/Python/clever-tanken.py'
+alias playvid="mpv --speed=12 --keep-open=no --idle=no --loop-file=no --loop-playlist=no --osd-msg1='${filename}' --osd-align-y=top RecM*.mp4"
 
 #alias fzfp="fzf --preview 'bat --style=numbers --color=always {}'"
 #alias fzfvim="nvim $(fzf)"
@@ -346,6 +421,33 @@ ocrpdf() {
         /usr/bin/ocrmypdf -l deu --skip-text --rotate-pages --optimize 3 "$f" "$f"
     done
 }
+
+docview() {
+  doc search "$@" |
+    fzf --bind 'enter:execute-silent(xdg-open {})' \
+        --header '↑↓ Auswählen · Enter PDF öffnen · Esc Beenden'
+}
+
+datentraeger() {
+    lsblk -J -d -p -o TYPE,ROTA,MODEL,NAME,SERIAL | python3 -c '
+import json, sys, re
+
+rows = [("MODELL", "GERÄT", "SERIENNUMMER", "KURZNAME")]
+for d in json.load(sys.stdin)["blockdevices"]:
+    model = (d["model"] or "").strip()
+    serial = (d["serial"] or "").strip()
+    short = "-"
+    if d["type"] == "disk" and d["rota"] is False and model and serial:
+        brand = re.split(r"[\s_-]+", model)[0]
+        short = f"SSD-{brand}-{serial[-4:]}"
+    rows.append((model or "-", d["name"], serial or "-", short))
+
+widths = [max(len(row[i]) for row in rows) for i in range(4)]
+for row in rows:
+    print("  ".join(value.ljust(width) for value, width in zip(row, widths)).rstrip())
+'
+}
+
 PROMPT_COMMAND=set_prompt
 
 eval "$(direnv hook bash)"
