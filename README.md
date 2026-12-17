@@ -187,6 +187,29 @@ secret-tool store --label="RDP hwolf" rdp hwolf   # fragt verdeckt
 Benötigt werden `xfreerdp3`, `fzf` und `secret-tool` (Arch: `freerdp`, `fzf`,
 `libsecret`). Neue Kurznamen gelten nach `source ~/.bashrc`.
 
+### Auf einem weiteren Arch-PC einrichten
+
+Auf dem neuen PC (`--needed` überspringt Vorhandenes):
+
+```bash
+sudo pacman -S --needed git stow freerdp fzf libsecret gnome-keyring openssh
+git clone https://github.com/hawiwo/dotfiles.git ~/dotfiles   # sonst: git pull
+mv ~/.bashrc ~/.bashrc.bak                                    # falls normale Datei
+mkdir -p ~/.config/rdp
+stow --dir="$HOME/dotfiles" --target="$HOME" bash
+```
+
+Passwörter vom eingerichteten PC aus übertragen. Auf dem neuen PC muss `sshd`
+laufen und derselbe Benutzer am Desktop angemeldet sein:
+
+```bash
+~/dotfiles/scripts/rdp-keyring-push.sh BENUTZER@NEUER-PC          # alle aus der Hostliste
+~/dotfiles/scripts/rdp-keyring-push.sh BENUTZER@NEUER-PC hwolf    # nur einzelne
+```
+
+Die Hostliste gleicht `scripts/dotsync.sh` ab. Geänderte Passwörter müssen
+erneut übertragen werden.
+
 ## Paketlisten pflegen
 
 Jede Datei unter `packages/` enthält einen Paketnamen pro Zeile. Neue Pakete
