@@ -277,7 +277,6 @@ source ${ZDOTDIR:-~}/.antidote/antidote.zsh
 
 rdesk() {                                            
   nmcli con up Ulmer
-  xfreerdp /v:192.168.10.28 /u:hwolf /p:5m67-0as0 /size:1920x1000 /t:hwolf-ARLT-4VV24
   nmcli con down Ulmer
 }
 
