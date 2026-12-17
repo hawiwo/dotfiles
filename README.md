@@ -193,6 +193,7 @@ Auf dem neuen PC (`--needed` überspringt Vorhandenes):
 
 ```bash
 sudo pacman -S --needed git stow freerdp fzf libsecret gnome-keyring openssh
+sudo systemctl enable --now sshd                              # für die Passwortübertragung
 git clone https://github.com/hawiwo/dotfiles.git ~/dotfiles   # sonst: git pull
 mv ~/.bashrc ~/.bashrc.bak                                    # falls normale Datei
 mkdir -p ~/.config/rdp
