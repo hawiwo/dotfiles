@@ -275,8 +275,4 @@ source ${ZDOTDIR:-~}/.antidote/antidote.zsh
 # initialize plugins statically with ${ZDOTDIR:-~}/.zsh_plugins.txt
 #antidote load
 
-rdesk() {                                            
-  nmcli con up Ulmer
-  nmcli con down Ulmer
-}
 
