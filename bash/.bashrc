@@ -117,8 +117,7 @@ hsave() {
     printf 'Gespeichert in %s\n' "$target"
 }
 
-# Startet eine RDP-Verbindung und liest das Passwort aus ~/.pass_BENUTZER.
-rdp() {
+function rdp() {
   local password_file="$HOME/.pass_$1"
   shift
 
@@ -127,13 +126,38 @@ rdp() {
     return 1
   fi
 
-  xfreerdp3 \
-    /w:3300 \
-    /h:1300 \
-    /kbd:layout:0x00000407 \
-    "$@" \
+  local -a cmd=(
+    xfreerdp3
+    /w:3300
+    /h:1300
+    /kbd:layout:0x00000407
+    "$@"
     "/p:$(< "$password_file")"
+  )
+
+  printf '%q ' "${cmd[@]}"
+  printf '\n'
+
+  "${cmd[@]}"
 }
+
+# Startet eine RDP-Verbindung und liest das Passwort aus ~/.pass_BENUTZER.
+#rdp() {
+#  local password_file="$HOME/.pass_$1"
+#  shift
+#
+#  if [[ ! -r "$password_file" ]]; then
+#    printf 'Passwortdatei nicht lesbar: %s\n' "$password_file" >&2
+#    return 1
+#  fi
+#
+#  xfreerdp3 \
+#    /w:3300 \
+#    /h:1300 \
+#    /kbd:layout:0x00000407 \
+#    "$@" \
+#    "/p:$(< "$password_file")"
+#}
 
 alias xTPV158ED7="rdp hwolf /v:192.168.10.10 /u:hwolf /d:ul-dom"
 alias x201="rdp hwolf /v:192.168.10.201 /u:hwolf /d:ul-dom"
@@ -142,23 +166,25 @@ alias x109="rdp hwolf /v:192.168.2.109 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-l
 alias x110="rdp hwolf /v:192.168.2.110 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xmarianne="rdp hwolf /v:192.168.2.163 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xkg="rdp kg /v:192.168.2.27 /u:kgroezinger /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
-alias xbp="rdp hwolf /v:192.168.2.89 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
+alias xbp="rdp hwolf /v:192.168.10.19 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xpraktikant="rdp hwolf /v:192.168.2.85 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias x2177="rdp hwolf /v:192.168.2.177 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
+alias xbeschrifter="rdp beschrifter /v:192.168.2.22 /u:beschrifter /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias x2150="rdp hwolf /v:192.168.2.150 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xudo="rdp uweissflog /v:192.168.10.16 /u:uweissflog /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xtim="rdp timbuesch /v:192.168.10.12 /u:timbüsch /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xtanja="rdp tanja /v:192.168.2.11 /u:timbüsch /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
+alias xdc01="rdp adadmin /v:10.0.0.10 /u:Administrator /d:ULAD /cert:tofu /auth-pkg-list:none,ntlm"
 alias xtg="rdp hwolf /v:192.168.2.160 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
-alias xcadlaptop1="rdp hwolf /v:192.168.2.48 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
+alias xcadlaptop1="rdp hwolf /v:192.168.2.55 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xcadlaptop2="rdp hwolf /v:192.168.2.174 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xazubi="rdp ulmer /v:192.168.10.23 /u:azubi /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xazubi_ashwolf="rdp hwolf /v:192.168.10.23 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xjmagin="rdp hwolf /v:192.168.2.50 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
-alias xfaro="rdp hwolf /v:192.168.10.27 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
-alias xmr="rdp mroessler /v:192.168.10.24 /u:mroessler /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
+alias xfaro="rdp hwolf /v:192.168.10.10 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
+alias xmr="rdp mroessler /v:192.168.10.15 /u:mroessler /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xza="rdp zalbrecht /v:192.168.2.62 /u:zalbrecht /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
-alias xtb="rdp tb /v:192.168.10.17 /u:tbangerdt /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
+alias xtb="rdp tb /v:192.168.10.12 /u:tbangerdt /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xdominik="rdp hwolf /v:192.168.2.168 /u:hwolf /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias xshopfloor="rdp ulmer /v:192.168.2.63 /u:shopfloor1 /d:ul-dom"
 alias xmessmaschine="rdp ulmer /v:192.168.2.63 /u:messmaschine /d:ul-dom"
@@ -167,11 +193,12 @@ alias x154="rdp hwolf /v:192.168.2.154 /u:ulmer"
 alias x2.87="rdp ulmer /v:192.168.2.87 /u:ulmer /cert:tofu /auth-pkg-list:none,ntlm"
 alias x2.12="rdp ulmer /v:192.168.2.12 /u:ulmer /cert:tofu /auth-pkg-list:none,ntlm"
 alias xveeam="rdp ulmer /v:192.168.2.87 /u:ulmer /cert:tofu /auth-pkg-list:none,ntlm"
+alias xmulmer="rdp hwolf /v:192.168.2.33 /u:hwolf /cert:tofu /auth-pkg-list:none,ntlm"
 alias xhome="rdp gnomerdp /v:192.168.2.97 /u:harry /cert:tofu /auth-pkg-list:none,ntlm"
-alias xguul="rdp hwolf /v:192.168.2.53 /u:hwolf /d:ul-dom"
-alias xam="rdp hwolf /v:192.168.2.90 /u:hwolf /d:ul-dom"
-alias xlotta25="rdp treichert /v:192.168.2.27 /u:treichert /d:ul-dom"
-alias xjherrmann="rdp jherrmann /v:TSP39800.ul-dom.ulmer-automation.de /u:treichert /d:ul-dom"
+alias xguul="rdp gerd /v:192.168.2.45 /u:gulmer /d:ul-dom"
+alias xam="rdp hwolf /v:192.168.2.41 /u:hwolf /d:ul-dom"
+alias xlotta25="rdp treichert /v:192.168.2.11 /u:treichert /d:ul-dom"
+alias xjherrmann="rdp jherrmann /v:192.168.10.14 /u:treichert /d:ul-dom"
 alias xwareneingang="rdp ulmer /v:LEV359678A.ul-dom.ulmer-automation.de /u:wareneingang /d:ul-dom /cert:tofu /auth-pkg-list:none,ntlm"
 alias bsv="gvncviewer 192.168.178.70"
 alias vpnon="nmcli connection up id Ulmer"
@@ -384,3 +411,17 @@ qrcode() (
     printf '%s' "$1" | command qrencode -s 8 -m 4 -o "$qr_file" || return
     command feh --zoom 100 --title 'QR-Code' -- "$qr_file"
 )
+
+# Gespeicherte Befehle mit Strg+X, Strg+H in die Eingabezeile übernehmen.
+if [[ $- == *i* ]]; then
+    _hpick_readline() {
+        local selected
+        if selected=$(command hpick); then
+            READLINE_LINE=$selected
+            READLINE_POINT=${#READLINE_LINE}
+        fi
+    }
+    bind -m emacs-standard -x '"\C-x\C-h":_hpick_readline'
+    bind -m vi-insertion -x '"\C-x\C-h":_hpick_readline'
+    bind -m vi-command -x '"\C-x\C-h":_hpick_readline'
+fi
