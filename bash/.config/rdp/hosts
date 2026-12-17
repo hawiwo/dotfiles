@@ -1,0 +1,46 @@
+# name          host                                   user           domain  secret         extra
+xTPV158ED7      192.168.10.10                          hwolf          ul-dom  hwolf
+x201            192.168.10.201                         hwolf          ul-dom  hwolf
+x104            192.168.2.104                          hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+x109            192.168.2.109                          hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+x110            192.168.2.110                          hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+x110a           192.168.2.110                          Administrator  ul-dom  Administrator  /cert:tofu /auth-pkg-list:none,ntlm
+xmarianne       192.168.2.163                          hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+xkg             192.168.2.27                           kgroezinger    ul-dom  kg             /cert:tofu /auth-pkg-list:none,ntlm
+xbp             192.168.10.19                          hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+xpw             192.168.2.31                           pweiberle      ul-dom  pweiberle      /cert:tofu /auth-pkg-list:none,ntlm
+xpraktikant     192.168.2.85                           hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+x2177           192.168.2.177                          hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+xbeschrifter    192.168.2.22                           beschrifter    ul-dom  beschrifter    /cert:tofu /auth-pkg-list:none,ntlm
+x2150           192.168.2.150                          hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+xudo            192.168.10.16                          uweissflog     ul-dom  uweissflog     /cert:tofu /auth-pkg-list:none,ntlm
+xtim            192.168.10.12                          timbüsch       ul-dom  timbuesch      /cert:tofu /auth-pkg-list:none,ntlm
+xtanja          192.168.2.11                           timbüsch       ul-dom  tanja          /cert:tofu /auth-pkg-list:none,ntlm
+xdc01           10.0.0.10                              Administrator  ULAD    adadmin        /cert:tofu /auth-pkg-list:none,ntlm
+xtg             192.168.2.160                          hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+xcadlaptop1     192.168.2.55                           hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+xcadlaptop2     192.168.2.174                          hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+xcadhalle       192.168.2.53                           hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+xazubi          192.168.10.23                          azubi          ul-dom  ulmer          /cert:tofu /auth-pkg-list:none,ntlm
+xazubi_ashwolf  192.168.10.23                          hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+xjmagin         192.168.2.50                           hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+xfaro           192.168.10.10                          hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+xmr             192.168.10.15                          mroessler      ul-dom  mroessler      /cert:tofu /auth-pkg-list:none,ntlm
+xza             192.168.2.62                           zalbrecht      ul-dom  zalbrecht      /cert:tofu /auth-pkg-list:none,ntlm
+xtb             192.168.10.12                          tbangerdt      ul-dom  tb             /cert:tofu /auth-pkg-list:none,ntlm
+xdominik        192.168.2.168                          hwolf          ul-dom  hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+xtbüsch         192.168.2.168                          tbüsch         ul-dom  tbüsch         /cert:tofu /auth-pkg-list:none,ntlm
+xshopfloor      192.168.2.63                           shopfloor1     ul-dom  ulmer
+xmessmaschine   192.168.2.63                           messmaschine   ul-dom  ulmer
+xastrit         192.168.10.10                          hwolf          ul-dom  hwolf
+x154            192.168.2.154                          ulmer          -       hwolf
+x2.87           192.168.2.87                           ulmer          -       ulmer          /cert:tofu /auth-pkg-list:none,ntlm
+x2.12           192.168.2.12                           ulmer          -       ulmer          /cert:tofu /auth-pkg-list:none,ntlm
+xveeam          192.168.2.87                           ulmer          -       ulmer          /cert:tofu /auth-pkg-list:none,ntlm
+xmulmer         192.168.2.33                           hwolf          -       hwolf          /cert:tofu /auth-pkg-list:none,ntlm
+xhome           192.168.2.97                           harry          -       gnomerdp       /cert:tofu /auth-pkg-list:none,ntlm
+xguul           192.168.2.45                           gulmer         ul-dom  gerd
+xam             192.168.2.41                           hwolf          ul-dom  hwolf
+xlotta25        192.168.2.11                           treichert      ulad    treichert
+xjherrmann      192.168.10.14                          treichert      ul-dom  jherrmann
+xwareneingang   LEV359678A.ul-dom.ulmer-automation.de  wareneingang   ul-dom  ulmer          /cert:tofu /auth-pkg-list:none,ntlm

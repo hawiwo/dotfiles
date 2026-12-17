@@ -35,7 +35,7 @@ Das Skript führt folgende Schritte aus:
 2. `~/.ssh` mit sicheren Verzeichnisrechten anlegen.
 3. Optional vorhandene `id_ed25519`-Dateien installieren.
 4. Die GitHub-SSH-Authentifizierung unverbindlich prüfen.
-5. `bash`, `git`, `neovim` und `zsh` mit Stow in `$HOME` verlinken.
+5. `bash`, `neovim`, `zsh` und `tmux` mit Stow in `$HOME` verlinken.
 
 Bestehende Dateien wie `~/.bashrc` können einen Stow-Konflikt verursachen.
 Sie sollten vor der Installation gesichert oder in das Repository übernommen
@@ -165,38 +165,27 @@ git status
 Konfigurationsdateien mit Passwörtern oder anderen Geheimnissen dürfen nicht in
 das Repository aufgenommen werden.
 
-## RDP-Passwörter
+## RDP-Verbindungen
 
-Die RDP-Aliase in `bash/.bashrc` enthalten keine Passwörter. Die Funktion
-`rdp` liest sie beim Verbindungsaufbau aus Dateien außerhalb des Repositorys.
-
-| Datei | Verwendete Aliase beziehungsweise Konten |
-| --- | --- |
-| `~/.pass_hwolf` | `hwolf` sowie `x154` |
-| `~/.pass_kg` | `xkg` |
-| `~/.pass_ulmer` | `xazubi`, `xshopfloor`, `xmessmaschine`, `x2.87`, `x2.12`, `xveeam` |
-| `~/.pass_guul` | `xguul` |
-| `~/.pass_lotta25` | `xlotta25` |
-
-Eine Passwortdatei lässt sich ohne Klartext in der Shell-Historie anlegen:
+Die Ziele stehen in `bash/.config/rdp/hosts` (Link: `~/.config/rdp/hosts`), eine
+Zeile pro PC: Name, Host, Benutzer, Domäne (`-` für keine), Passwortname und
+weitere `xfreerdp3`-Optionen.
 
 ```bash
-read -rs -p "Passwort: " password
-printf '\n'
-printf '%s' "$password" > "$HOME/.pass_hwolf"
-unset password
-chmod 600 "$HOME/.pass_hwolf"
+rdp          # Suchliste (fzf)
+rdp x104     # direkt verbinden
+x104 /f      # Kurzname, hier mit Vollbild
 ```
 
-Für die anderen Kürzel wird der Dateiname entsprechend geändert. Nach einer
-Änderung an `.bashrc` muss die Konfiguration neu geladen werden:
+Die Liste enthält keine Passwörter. `rdp` liest sie aus dem GNOME-Keyring und
+nutzt ersatzweise `~/.pass_NAME`, wenn es dort keinen Eintrag gibt:
 
 ```bash
-source ~/.bashrc
+secret-tool store --label="RDP hwolf" rdp hwolf   # fragt verdeckt
 ```
 
-Fehlt eine Passwortdatei oder ist sie nicht lesbar, bricht `rdp` mit einer
-Fehlermeldung ab.
+Benötigt werden `xfreerdp3`, `fzf` und `secret-tool` (Arch: `freerdp`, `fzf`,
+`libsecret`). Neue Kurznamen gelten nach `source ~/.bashrc`.
 
 ## Paketlisten pflegen
 
@@ -220,6 +209,7 @@ Arch-Linux-Aktualisierung zu vermeiden.
 ```text
 .
 ├── bash/.bashrc       Bash-Konfiguration, Aliase und Hilfsfunktionen
+├── bash/.config/rdp/  Zielliste für rdp
 ├── git/.gitconfig     Git-Konfiguration
 ├── neovim/.config/    Neovim-Konfiguration und Plugin-Lockfile
 ├── zsh/.zshrc         Zsh-Konfiguration
