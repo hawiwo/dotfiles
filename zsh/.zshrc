@@ -135,8 +135,11 @@ if [ "$color_prompt" = yes ]; then
     configure_prompt
 
     # enable syntax-highlighting
-    if [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
-        . /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+    # Debian/Kali-Pfad, sonst Arch-Pfad
+    _plugin=/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+    [ -f "$_plugin" ] || _plugin=/usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+    if [ -f "$_plugin" ]; then
+        . "$_plugin"
         ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets pattern)
         ZSH_HIGHLIGHT_STYLES[default]=none
         ZSH_HIGHLIGHT_STYLES[unknown-token]=fg=white,underline
@@ -256,11 +259,15 @@ alias l='ls -CF'
 alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 
 # enable auto-suggestions based on the history
-if [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
-    . /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# Debian/Kali-Pfad, sonst Arch-Pfad
+_plugin=/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+[ -f "$_plugin" ] || _plugin=/usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+if [ -f "$_plugin" ]; then
+    . "$_plugin"
     # change suggestion color
     ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#999'
 fi
+unset _plugin
 
 # enable command-not-found if installed
 if [ -f /etc/zsh_command_not_found ]; then
@@ -269,8 +276,10 @@ fi
 
 # now, simply add these two lines in your ~/.zshrc
 
-# source antidote
-source ${ZDOTDIR:-~}/.antidote/antidote.zsh
+# source antidote (nur falls installiert)
+if [ -f "${ZDOTDIR:-$HOME}/.antidote/antidote.zsh" ]; then
+    source "${ZDOTDIR:-$HOME}/.antidote/antidote.zsh"
+fi
 
 # initialize plugins statically with ${ZDOTDIR:-~}/.zsh_plugins.txt
 #antidote load
