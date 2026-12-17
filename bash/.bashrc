@@ -282,7 +282,7 @@ alias dlfticker="curl -s https://www.deutschlandfunk.de \
 | sed 's/  */ /g' \
 | sed 's/>/>\n/g' \
 | sed 's/<[^>]*>//g' \
-| sed ':a;N;$!ba;s/\n\n/\n/g'"
+| sed ':a;N;\$!ba;s/\n\n/\n/g'"
 
 alias func="declare -f"
 alias arch-test="echo \"3xCtrl+AltGr+9\";sudo systemd-nspawn -D /var/lib/machines/test1"
