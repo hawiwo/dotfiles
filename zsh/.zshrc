@@ -258,6 +258,12 @@ alias l='ls -CF'
 
 alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 
+# rdp und Kurznamen (x104, ...): gemeinsame Datei für bash und zsh, liegt im Repo
+# neben der Hostliste. Über deren Link gefunden, damit kein neues stow nötig ist.
+_rdp_datei="$(dirname "$(readlink -f ~/.config/rdp/hosts)")/rdp.sh"
+[ -r "$_rdp_datei" ] && . "$_rdp_datei"
+unset _rdp_datei
+
 # enable auto-suggestions based on the history
 # Debian/Kali-Pfad, sonst Arch-Pfad
 _plugin=/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh

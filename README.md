@@ -185,7 +185,9 @@ secret-tool store --label="RDP hwolf" rdp hwolf   # fragt verdeckt
 ```
 
 Benötigt werden `xfreerdp3`, `fzf` und `secret-tool` (Arch: `freerdp`, `fzf`,
-`libsecret`). Neue Kurznamen gelten nach `source ~/.bashrc`.
+`libsecret`). Neue Kurznamen gelten in neuen
+Terminals. Funktion und Kurznamen stehen in `bash/.config/rdp/rdp.sh` und gelten
+in bash und zsh.
 
 ### Auf einem weiteren Arch-PC einrichten
 
