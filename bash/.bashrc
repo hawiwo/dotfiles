@@ -272,6 +272,17 @@ alias vi="nvim"
 alias sda3="sudo mount /dev/sda3 /home/harry/sda3 && cd /home/harry/sda3/home/harry"
 alias sdb1="sudo mount /dev/sdb1 /home/harry/sdb1 && cd /home/harry/sdb1/"
 alias anrufliste="fb_tools preis2938@fritz.box anrufliste"
+alias dlfticker="curl -s https://www.deutschlandfunk.de \
+| hxnormalize -x \
+| hxselect 'article.b-news-item' \
+| hxnormalize -x \
+| hxselect -c article \
+| hxunent \
+| tr '\n' ' ' \
+| sed 's/  */ /g' \
+| sed 's/>/>\n/g' \
+| sed 's/<[^>]*>//g' \
+| sed ':a;N;$!ba;s/\n\n/\n/g'"
 
 alias func="declare -f"
 alias arch-test="echo \"3xCtrl+AltGr+9\";sudo systemd-nspawn -D /var/lib/machines/test1"
@@ -485,6 +496,6 @@ if [[ $- == *i* ]]; then
         fi
     }
     bind -m emacs-standard -x '"\C-x\C-h":_hpick_readline'
-    bind -m vi-insertion -x '"\C-x\C-h":_hpick_readline'
+    bind -m vi-insert -x '"\C-x\C-h":_hpick_readline'
     bind -m vi-command -x '"\C-x\C-h":_hpick_readline'
 fi
